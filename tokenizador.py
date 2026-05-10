@@ -1,16 +1,7 @@
-# ==============================================
-# SCRIPT - ANALIZADOR LEXICO (TOKENIZADOR)
-# Lenguaje: Costenol
-# Proyecto: Compilador Coste-ol
-# Fase: Primera parte del compilador
-# Descripcion: Descompone una linea de codigo
-#              en Tokens de izquierda a derecha
-# ==============================================
 
 import re
 import tkinter as tk
 
-# -- DEFINICION DE TOKENS -----------------------------------------------
 
 PALABRAS_RESERVADAS = {
     "Entero":  "TIPO",
@@ -42,7 +33,6 @@ REGEX_MASTER = re.compile(
     '|'.join('(?P<' + nombre + '>' + patron + ')' for nombre, patron in PATRONES_TOKENS)
 )
 
-# -- FUNCION TOKENIZAR --------------------------------------------------
 
 def tokenizar(linea_codigo):
     tokens_encontrados = []
@@ -81,7 +71,7 @@ def tokenizar(linea_codigo):
 
     return tokens_encontrados, errores
 
-# -- INTERFAZ -----------------------------------------------------------
+
 
 def analizar():
     linea = entrada.get().strip()
@@ -111,7 +101,7 @@ def limpiar():
     salida.delete("1.0", tk.END)
     salida.config(state="disabled")
 
-# -- VENTANA ------------------------------------------------------------
+
 
 ventana = tk.Tk()
 ventana.title("Tokenizador Costenol")
